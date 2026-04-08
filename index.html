@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TruthShield AI — Flowchart</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070E;--bg2:#0D0D1A;--card:#0F0F20;
+  --border:rgba(255,255,255,0.08);
+  --purple:#7C6AFF;--purpleD:#534AB7;--purpleL:#9D8FFF;
+  --teal:#3DE8A0;--tealD:#0F6E56;
+  --red:#FF4E6A;--amber:#FFAA5F;
+  --white:#fff;--mute:rgba(255,255,255,0.38);--faint:rgba(255,255,255,0.12);
+  --mono:'Space Mono',monospace;--sans:'IBM Plex Sans',sans-serif;
+}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+
+/* Grid bg */
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(124,106,255,0.028) 1px,transparent 1px),linear-gradient(90deg,rgba(124,106,255,0.028) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+
+/* Layout */
+.page{max-width:960px;margin:0 auto;padding:2.5rem 1.5rem 5rem;position:relative}
+
+/* Hero */
+.hero{text-align:center;padding:2rem 0 2.5rem}
+.hero-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--purpleL);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:32px;height:1px;background:rgba(124,106,255,0.3)}
+.hero-title{font-family:var(--mono);font-size:clamp(22px,3.5vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.2;margin-bottom:10px}
+.hero-title span{color:var(--purpleL)}
+.hero-sub{font-size:14px;color:var(--mute);line-height:1.6;max-width:520px;margin:0 auto}
+
+/* Tab nav */
+.tab-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem;padding:4px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:12px;width:fit-content;margin-left:auto;margin-right:auto}
+.tab{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;padding:8px 14px;border-radius:8px;background:transparent;border:none;color:var(--mute);cursor:pointer;transition:all .2s;text-transform:uppercase;white-space:nowrap}
+.tab:hover{color:var(--white);background:rgba(255,255,255,0.04)}
+.tab.active{background:rgba(124,106,255,0.16);color:var(--white);box-shadow:inset 0 0 0 1px rgba(124,106,255,0.3)}
+
+/* Diagrams */
+.diagram{display:none;animation:di .35s cubic-bezier(.16,1,.3,1) both}
+.diagram.active{display:block}
+@keyframes di{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Section heading */
+.sec-hd{margin-bottom:2rem}
+.sec-num{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:rgba(124,106,255,0.55);text-transform:uppercase;margin-bottom:8px}
+.sec-title{font-family:var(--mono);font-size:21px;font-weight:700;color:var(--white);letter-spacing:-.02em;margin-bottom:7px}
+.sec-desc{font-size:13px;color:var(--mute);line-height:1.65;max-width:600px}
+
+/* ── Flow primitives ─────────────────────────────────── */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;width:100%}
+
+/* Arrow */
+.arr{color:var(--faint);font-size:18px;height:36px;display:flex;align-items:center;justify-content:center;width:100%;gap:6px}
+.arr small{font-family:var(--mono);font-size:9px;letter-spacing:.07em;color:rgba(255,255,255,0.2);text-transform:uppercase}
+
+/* Node */
+.row{display:flex;gap:10px;width:100%;justify-content:center}
+.box{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;position:relative;overflow:hidden;min-width:0;transition:border-color .2s,background .2s}
+.box:hover{border-color:rgba(255,255,255,0.14);background:rgba(255,255,255,0.025)}
+.box::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px 2px 0 0}
+.p::after{background:linear-gradient(90deg,var(--purple),transparent 80%)}
+.t::after{background:linear-gradient(90deg,var(--teal),transparent 80%)}
+.a::after{background:linear-gradient(90deg,var(--amber),transparent 80%)}
+.r::after{background:linear-gradient(90deg,var(--red),transparent 80%)}
+.g::after{background:linear-gradient(90deg,rgba(255,255,255,0.2),transparent 80%)}
+.box-title{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--white);margin-bottom:5px;line-height:1.35}
+.box-sub{font-size:11.5px;color:var(--mute);line-height:1.55}
+.box-code{font-family:var(--mono);font-size:10px;color:var(--purpleL);background:rgba(124,106,255,0.08);padding:4px 8px;border-radius:5px;margin-top:6px;display:inline-block;word-break:break-all}
+.box-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.05em;padding:2px 7px;border-radius:4px;font-weight:700}
+.tag-p{background:rgba(124,106,255,0.12);color:var(--purpleL)}
+.tag-t{background:rgba(61,232,160,0.08);color:var(--teal)}
+.tag-a{background:rgba(255,170,95,0.08);color:var(--amber)}
+.tag-r{background:rgba(255,78,106,0.08);color:var(--red)}
+.tag-g{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4)}
+
+/* Decision */
+.decision{display:flex;justify-content:center;margin:4px 0}
+.diamond{background:rgba(255,170,95,0.06);border:1px solid rgba(255,170,95,0.25);padding:11px 28px;transform:perspective(300px) rotateY(-4deg) skewX(-8deg);font-family:var(--mono);font-size:12px;font-weight:700;color:var(--amber);border-radius:4px}
+.diamond-inner{transform:skewX(8deg) rotateY(4deg)}
+
+/* Branch */
+.branch{display:flex;gap:12px;width:100%;margin:8px 0}
+.branch-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.branch-label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+.bl-yes{background:rgba(61,232,160,0.08);color:var(--teal)}
+.bl-no{background:rgba(255,78,106,0.08);color:var(--red)}
+.bl-api{background:rgba(124,106,255,0.1);color:var(--purpleL)}
+.bl-custom{background:rgba(61,232,160,0.08);color:var(--teal)}
+.branch-divider{width:1px;background:var(--border);margin:0;min-height:160px;align-self:stretch}
+
+/* Port badges */
+.port{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--purpleL);background:rgba(124,106,255,0.08);border:1px solid rgba(124,106,255,0.18);padding:2px 8px;border-radius:20px;margin-top:5px}
+.port::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--purple);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* Footer badges */
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.badge{font-family:var(--mono);font-size:9px;letter-spacing:.05em;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--mute)}
+
+/* Wide box */
+.box-wide{max-width:680px;align-self:center;width:100%}
+
+/* Three col grid */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%}
+@media(max-width:600px){.grid3,.grid2,.row,.branch{flex-direction:column;grid-template-columns:1fr}.branch-divider{display:none}.tab-nav{gap:4px}.tab{font-size:9px;padding:6px 10px}}
+
+/* Stat row */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin-bottom:1.5rem}
+@media(max-width:600px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.sp::after{background:var(--purple)}.st::after{background:var(--teal)}.sr::after{background:var(--red)}.sa::after{background:var(--amber)}
+.stat-val{font-family:var(--mono);font-size:28px;font-weight:700;display:block;margin-bottom:3px}
+.stat-lbl{font-size:11px;color:var(--mute)}
+.sv-p{color:var(--purpleL)}.sv-t{color:var(--teal)}.sv-r{color:var(--red)}.sv-a{color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="page">
+
+<div class="hero">
+  <div class="hero-eyebrow">TruthShield AI</div>
+  <h1 class="hero-title">Project <span>Flowchart</span></h1>
+  <p class="hero-sub">Complete technical flow — from startup to result. Click each tab to explore the flow for every feature.</p>
+</div>
+
+<nav class="tab-nav">
+  <button class="tab active" onclick="show('overview',this)">Overview</button>
+  <button class="tab" onclick="show('startup',this)">Startup</button>
+  <button class="tab" onclick="show('auth',this)">Auth</button>
+  <button class="tab" onclick="show('upload',this)">Upload</button>
+  <button class="tab" onclick="show('poll',this)">Polling</button>
+  <button class="tab" onclick="show('text',this)">Text AI</button>
+  <button class="tab" onclick="show('video',this)">Video</button>
+</nav>
+
+<!-- ══ OVERVIEW ══════════════════════════════════════ -->
+<div class="diagram active" id="d-overview">
+  <div class="sec-hd">
+    <div class="sec-num">System overview</div>
+    <div class="sec-title">Three-tier architecture</div>
+    <div class="sec-desc">Three independent services communicate over localhost. All clients share the same Node.js API and Python AI backend. JWT auth works identically across web, extension, and mobile.</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat sp"><span class="stat-val sv-p">3</span><span class="stat-lbl">client platforms</span></div>
+    <div class="stat st"><span class="stat-val sv-t">7</span><span class="stat-lbl">AI features</span></div>
+    <div class="stat sr"><span class="stat-val sv-r">6</span><span class="stat-lbl">AI models</span></div>
+    <div class="stat sa"><span class="stat-val sv-a">3</span><span class="stat-lbl">services running</span></div>
+  </div>
+
+  <div class="flow">
+    <div class="row">
+      <div class="box p"><div class="box-title">Web app — React</div><div class="box-sub">Full dashboard · all 7 features · history · results</div><div class="port">5173</div></div>
+      <div class="box p"><div class="box-title">Firefox extension</div><div class="box-sub">Right-click scan · article ribbon · LinkedIn job badge</div><div class="port">Manifest v2</div></div>
+      <div class="box p"><div class="box-title">Mobile — Expo Go</div><div class="box-sub">Camera · gallery · React Native SDK 54</div><div class="port">Expo Go</div></div>
+    </div>
+    <div class="arr">↓ <small>HTTPS + JWT Bearer token on every request</small></div>
+    <div class="row">
+      <div class="box t box-wide">
+        <div class="box-title">Node.js + Express — API Gateway</div>
+        <div class="box-sub">JWT verify → Multer file save → Analysis record in MongoDB → async proxy to Python → result saved → polling delivers it</div>
+        <div class="box-tags"><span class="tag tag-p">port 5000</span><span class="tag tag-t">bcryptjs</span><span class="tag tag-t">Mongoose</span><span class="tag tag-t">Multer 100MB</span><span class="tag tag-t">Axios bridge</span></div>
+      </div>
+    </div>
+    <div class="arr">↓ <small>FormData · axios.post to :8000 · 120–300s timeout</small></div>
+    <div class="row">
+      <div class="box a box-wide">
+        <div class="box-title">Python FastAPI — AI Service</div>
+        <div class="box-sub">Routes to correct model · runs inference · returns verdict JSON · Node saves to MongoDB</div>
+        <div class="box-tags"><span class="tag tag-a">port 8000</span><span class="tag tag-a">Gemma 3 27B</span><span class="tag tag-p">ShieldGemma 9B</span><span class="tag tag-t">Whisper base</span><span class="tag tag-p">ResNet50+LSTM</span><span class="tag tag-t">HuggingFace ViT</span></div>
+      </div>
+    </div>
+    <div class="arr">↓ <small>save · read</small></div>
+    <div class="row">
+      <div class="box g box-wide">
+        <div class="box-title">MongoDB Atlas</div>
+        <div class="box-sub">Users · Analysis records (status, result, verdict, confidence, heatmap, transcript, flags)</div>
+        <div class="box-tags"><span class="tag tag-g">MONGO_URI in .env</span><span class="tag tag-g">Mongoose strict mode</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge">NVIDIA_API_KEY</span><span class="badge">HF_TOKEN</span><span class="badge">MONGO_URI</span><span class="badge">JWT_SECRET</span><span class="badge">ffmpeg binary</span><span class="badge">Whisper base model</span><span class="badge">deepfake_video_model.pth</span>
+  </div>
+</div>
+
+<!-- ══ STARTUP ══════════════════════════════════════ -->
+<div class="diagram" id="d-startup">
+  <div class="sec-hd">
+    <div class="sec-num">Stage 1</div>
+    <div class="sec-title">Startup</div>
+    <div class="sec-desc">Three terminal windows must run simultaneously. If any service is down, features fail silently. Always check all three terminals first when debugging.</div>
+  </div>
+  <div class="flow">
+    <div class="row">
+      <div class="box g box-wide"><div class="box-title">Developer opens 3 terminals</div><div class="box-sub">Each service runs independently on its own port</div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="row">
+      <div class="box a">
+        <div class="box-title">Terminal 1 — Python AI</div>
+        <div class="box-code">cd python_service<br>py -3.11 -m uvicorn main:app --port 8000 --reload</div>
+        <div class="box-tags"><span class="tag tag-a">:8000</span><span class="tag tag-a">FastAPI</span></div>
+      </div>
+      <div class="box t">
+        <div class="box-title">Terminal 2 — Node API</div>
+        <div class="box-code">cd server<br>node index.js</div>
+        <div class="box-tags"><span class="tag tag-t">:5000</span><span class="tag tag-t">Express</span><span class="tag tag-t">0.0.0.0</span></div>
+      </div>
+      <div class="box p">
+        <div class="box-title">Terminal 3 — React UI</div>
+        <div class="box-code">cd client<br>npm run dev</div>
+        <div class="box-tags"><span class="tag tag-p">:5173</span><span class="tag tag-p">Vite HMR</span></div>
+      </div>
+    </div>
+    <div class="arr">↓ <small>all three healthy</small></div>
+    <div class="row">
+      <div class="box t box-wide"><div class="box-title">System ready</div><div class="box-sub">User opens localhost:5173 · React loads · checks localStorage for JWT token</div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="decision"><div class="diamond"><div class="diamond-inner">JWT token in localStorage?</div></div></div>
+    <div class="branch">
+      <div class="branch-col">
+        <span class="branch-label bl-no">No</span>
+        <div class="box r" style="width:100%"><div class="box-title">Redirect to /login</div><div class="box-sub">Must register or log in first</div></div>
+      </div>
+      <div class="branch-divider"></div>
+      <div class="branch-col">
+        <span class="branch-label bl-yes">Yes</span>
+        <div class="box t" style="width:100%"><div class="box-title">Redirect to dashboard</div><div class="box-sub">All features unlocked</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge">Use py -3.11 not python (LibreOffice conflict)</span><span class="badge">Node binds 0.0.0.0 for mobile LAN access</span><span class="badge">.env required in both server/ and python_service/</span>
+  </div>
+</div>
+
+<!-- ══ AUTH ══════════════════════════════════════════ -->
+<div class="diagram" id="d-auth">
+  <div class="sec-hd">
+    <div class="sec-num">Stage 2</div>
+    <div class="sec-title">Authentication flow</div>
+    <div class="sec-desc">JWT is stored in localStorage and attached to every request via an Axios interceptor. A 401 response automatically clears the token and redirects to login.</div>
+  </div>
+  <div class="flow">
+    <div class="row">
+      <div class="box p box-wide"><div class="box-title">User submits login or register form</div><div class="box-sub">Email + password — minimum 6 characters for password</div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="row">
+      <div class="box g box-wide"><div class="box-title">POST /api/auth/login  or  /api/auth/register</div><div class="box-sub">Body: <span style="color:var(--purpleL);font-family:var(--mono);font-size:11px">{ email, password }</span> — no JWT needed yet</div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="row">
+      <div class="box t box-wide"><div class="box-title">Node.js validates credentials</div><div class="box-sub">bcrypt.compare(password, storedHash) · salt rounds = 10 · hash stored in MongoDB</div><div class="box-tags"><span class="tag tag-t">bcryptjs</span><span class="tag tag-g">MongoDB Users collection</span></div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="decision"><div class="diamond"><div class="diamond-inner">Credentials valid?</div></div></div>
+    <div class="branch">
+      <div class="branch-col">
+        <span class="branch-label bl-no">Fail</span>
+        <div class="box r" style="width:100%"><div class="box-title">400 / 401 error returned</div><div class="box-sub">Error message shown on login page · shake animation</div></div>
+      </div>
+      <div class="branch-divider"></div>
+      <div class="branch-col">
+        <span class="branch-label bl-yes">Pass</span>
+        <div class="box p" style="width:100%"><div class="box-title">JWT signed — 7 day expiry</div><div class="box-sub">{ token, user } returned · saved to localStorage</div><div class="box-tags"><span class="tag tag-p">jsonwebtoken</span><span class="tag tag-p">JWT_SECRET</span></div></div>
+        <div style="color:var(--faint);font-size:16px">↓</div>
+        <div class="box t" style="width:100%"><div class="box-title">Axios interceptor attaches token</div><div class="box-sub">Authorization: Bearer &lt;token&gt; on every future request automatically</div></div>
+        <div style="color:var(--faint);font-size:16px">↓</div>
+        <div class="box t" style="width:100%"><div class="box-title">Navigate to dashboard</div><div class="box-sub">Any 401 response → clear token → back to login</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge">bcryptjs salt=10</span><span class="badge">JWT 7-day expiry</span><span class="badge">Axios request interceptor</span><span class="badge">Axios 401 response interceptor</span><span class="badge">AsyncStorage on mobile</span>
+  </div>
+</div>
+
+<!-- ══ UPLOAD ═════════════════════════════════════════ -->
+<div class="diagram" id="d-upload">
+  <div class="sec-hd">
+    <div class="sec-num">Stage 3</div>
+    <div class="sec-title">File upload &amp; AI inference</div>
+    <div class="sec-desc">Node returns analysisId instantly (non-blocking 202). Python inference runs in background. This design keeps the UI responsive even during 30-second video analysis.</div>
+  </div>
+  <div class="flow">
+    <div class="row">
+      <div class="box g box-wide"><div class="box-title">User picks image or video</div><div class="box-sub">Detect.jsx — gallery or camera · mode toggle: API mode or Custom model</div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="row">
+      <div class="box p box-wide"><div class="box-title">POST /api/upload  +  JWT header</div><div class="box-sub">FormData: file + media_type + mode (api / custom)</div><div class="box-tags"><span class="tag tag-p">multipart/form-data</span><span class="tag tag-p">Multer max 100MB</span></div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="row">
+      <div class="box t box-wide">
+        <div class="box-title">Node.js — Multer saves file · creates Analysis record</div>
+        <div class="box-sub">MongoDB: status="pending" · immediately returns <span style="color:var(--teal);font-family:var(--mono);font-size:11px">{ analysisId }</span> with HTTP 202 — no waiting</div>
+        <div class="box-tags"><span class="tag tag-t">Non-blocking 202</span><span class="tag tag-t">Background async</span></div>
+      </div>
+    </div>
+    <div class="arr">↓ <small>async job starts — Python called in background</small></div>
+    <div class="decision"><div class="diamond"><div class="diamond-inner">mode field?</div></div></div>
+    <div class="branch">
+      <div class="branch-col">
+        <span class="branch-label bl-api">mode = api</span>
+        <div class="box p" style="width:100%"><div class="box-title">POST :8000/detect</div><div class="box-sub">HuggingFace ViT API via HF_TOKEN</div><div class="box-tags"><span class="tag tag-p">prithivMLmods</span><span class="tag tag-p">deepfake-detector-v1</span></div></div>
+      </div>
+      <div class="branch-divider"></div>
+      <div class="branch-col">
+        <span class="branch-label bl-custom">mode = custom</span>
+        <div class="box t" style="width:100%"><div class="box-title">POST :8000/detect/custom</div><div class="box-sub">Local ResNet50+LSTM · deepfake_video_model.pth · GradCAM heatmap</div><div class="box-tags"><span class="tag tag-t">GradCAM</span><span class="tag tag-t">base64 heatmap</span></div></div>
+      </div>
+    </div>
+    <div class="arr">↓ <small>verdict JSON returned to Node</small></div>
+    <div class="row">
+      <div class="box g box-wide"><div class="box-title">Node updates MongoDB</div><div class="box-sub">Analysis.status = "completed" · result = { verdict, confidence_score, heatmap_path, frame_scores, red_flags }</div></div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge">202 instant response</span><span class="badge">Background async</span><span class="badge">120s timeout (API)</span><span class="badge">GradCAM base64 inline</span><span class="badge">Supports image + video</span>
+  </div>
+</div>
+
+<!-- ══ POLLING ════════════════════════════════════════ -->
+<div class="diagram" id="d-poll">
+  <div class="sec-hd">
+    <div class="sec-num">Stage 4</div>
+    <div class="sec-title">Result polling</div>
+    <div class="sec-desc">Identical logic runs in React web, Firefox extension background.js, and the Expo mobile usePoll hook. All three poll every 2.5 seconds with a maximum of 40 attempts (100 seconds total).</div>
+  </div>
+  <div class="flow">
+    <div class="row">
+      <div class="box p box-wide"><div class="box-title">POST returns { analysisId } — HTTP 202</div><div class="box-sub">Immediate response · no waiting for AI inference</div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="row">
+      <div class="box p box-wide"><div class="box-title">usePoll / pollResult starts</div><div class="box-sub"><span style="color:var(--purpleL);font-family:var(--mono);font-size:11px">setInterval(2500ms) → GET /api/analysis/:id</span></div><div class="box-tags"><span class="tag tag-p">2.5s interval</span><span class="tag tag-p">max 40 attempts</span><span class="tag tag-p">JWT header</span></div></div>
+    </div>
+    <div class="arr">↓ <small>every 2.5 seconds</small></div>
+    <div class="decision"><div class="diamond"><div class="diamond-inner">data.status ?</div></div></div>
+    <div class="branch">
+      <div class="branch-col">
+        <span class="branch-label" style="background:rgba(255,170,95,0.08);color:var(--amber)">pending/processing</span>
+        <div class="box a" style="width:100%"><div class="box-title">Keep polling</div><div class="box-sub">Show spinner · up to attempt 40 (100 seconds)</div></div>
+      </div>
+      <div class="branch-divider"></div>
+      <div class="branch-col">
+        <span class="branch-label bl-yes">completed</span>
+        <div class="box t" style="width:100%"><div class="box-title">clearInterval · render result</div><div class="box-sub">ResultCard shows verdict + confidence + heatmap + flags</div></div>
+      </div>
+      <div class="branch-divider"></div>
+      <div class="branch-col">
+        <span class="branch-label bl-no">failed / timeout</span>
+        <div class="box r" style="width:100%"><div class="box-title">clearInterval · show retry</div><div class="box-sub">Error state with retry button</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge">2500ms interval</span><span class="badge">Max 40 attempts = 100s</span><span class="badge">Same code in web + extension + mobile</span><span class="badge">GET /api/analysis/:id</span>
+  </div>
+</div>
+
+<!-- ══ TEXT ═══════════════════════════════════════════ -->
+<div class="diagram" id="d-text">
+  <div class="sec-hd">
+    <div class="sec-num">Stage 5</div>
+    <div class="sec-title">Text analysis flow</div>
+    <div class="sec-desc">Fake news, hate speech, and fake job skip file upload. Text posts as JSON. Python calls NVIDIA NIM hosted Gemma 3 27B and returns verdict within 30–60 seconds.</div>
+  </div>
+  <div class="flow">
+    <div class="row">
+      <div class="box g box-wide"><div class="box-title">User pastes text — min 10 characters</div><div class="box-sub">FakeNews.jsx · HateSpeech.jsx · FakeJob.jsx</div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="row">
+      <div class="box p box-wide"><div class="box-title">POST /api/analyze/text</div><div class="box-sub">Body: <span style="color:var(--purpleL);font-family:var(--mono);font-size:11px">{ text, analysisType }</span> — no file, no FormData, just JSON</div></div>
+    </div>
+    <div class="arr">↓ <small>Node creates Analysis · async process starts</small></div>
+    <div class="row">
+      <div class="box p"><div class="box-title">fake_news</div><div class="box-sub">:8000/analyze/fake-news · Gemma 3 27B · credibility score + red flags</div><div class="box-tags"><span class="tag tag-p">Gemma 3 27B</span></div></div>
+      <div class="box a"><div class="box-title">hate_speech</div><div class="box-sub">:8000/analyze/hate-speech · ShieldGemma 9B pre-screen + Gemma 3 analysis</div><div class="box-tags"><span class="tag tag-a">ShieldGemma 9B</span></div></div>
+      <div class="box t"><div class="box-title">fake_job</div><div class="box-sub">:8000/analyze/fake-job · Gemma 3 27B · fraud signals + scam type</div><div class="box-tags"><span class="tag tag-t">Gemma 3 27B</span></div></div>
+    </div>
+    <div class="arr">↓ <small>JSON result returned</small></div>
+    <div class="row">
+      <div class="box g box-wide"><div class="box-title">Node saves to MongoDB · status: completed</div><div class="box-sub">verdict · confidence_score · explanation · red_flags · risk_level · category · scam_type</div></div>
+    </div>
+    <div class="arr">↓ <small>same polling flow as file upload</small></div>
+    <div class="row">
+      <div class="box t box-wide"><div class="box-title">ResultCard renders</div><div class="box-sub">Verdict badge + confidence bar + explanation + red flags list</div></div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge">No file upload needed</span><span class="badge">JSON body POST</span><span class="badge">NVIDIA NIM API</span><span class="badge">Gemma 3 27B</span><span class="badge">ShieldGemma 9B</span><span class="badge">90s timeout</span>
+  </div>
+</div>
+
+<!-- ══ VIDEO ══════════════════════════════════════════ -->
+<div class="diagram" id="d-video">
+  <div class="sec-hd">
+    <div class="sec-num">Stage 6</div>
+    <div class="sec-title">Video pipeline</div>
+    <div class="sec-desc">Video features extract frames with OpenCV and audio with ffmpeg. Whisper transcribes locally (no GPU needed). Gemma then analyzes combined transcript + frame text. Timeout is 300 seconds.</div>
+  </div>
+  <div class="flow">
+    <div class="row">
+      <div class="box g box-wide"><div class="box-title">Video file uploaded</div><div class="box-sub">Routes: /analyze/fake-news/video · /analyze/hate-speech/video · /analyze/video-summary</div></div>
+    </div>
+    <div class="arr">↓ <small>Node proxies to Python with 300s timeout</small></div>
+    <div class="row">
+      <div class="box t">
+        <div class="box-title">OpenCV extracts frames</div>
+        <div class="box-sub">video_utils.py · 4–6 uniform frames from video duration · saved as temp images</div>
+        <div class="box-tags"><span class="tag tag-t">cv2.VideoCapture</span></div>
+      </div>
+      <div class="box a">
+        <div class="box-title">ffmpeg extracts audio</div>
+        <div class="box-sub">whisper_utils.py · 16kHz mono WAV · tmp_uploads/ · hardcoded path on Windows</div>
+        <div class="box-tags"><span class="tag tag-a">ffmpeg binary</span><span class="tag tag-a">16kHz WAV</span></div>
+      </div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="row">
+      <div class="box p box-wide"><div class="box-title">Whisper base model transcribes audio</div><div class="box-sub">Local CPU inference · 139MB model · returns text transcript + detected language · no GPU required</div><div class="box-tags"><span class="tag tag-p">openai-whisper</span><span class="tag tag-p">base model</span><span class="tag tag-g">CPU only</span></div></div>
+    </div>
+    <div class="arr">↓ <small>transcript + frame text combined into prompt</small></div>
+    <div class="row">
+      <div class="box a box-wide"><div class="box-title">Gemma 3 27B analyzes via NVIDIA NIM</div><div class="box-sub">Full transcript + frame extracted text sent as structured prompt · returns verdict + explanation + summary + key_points</div><div class="box-tags"><span class="tag tag-a">NVIDIA_API_KEY</span><span class="tag tag-a">Gemma 3 27B</span></div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="row">
+      <div class="box g box-wide"><div class="box-title">Result saved · polling delivers to frontend</div><div class="box-sub">transcript · language · summary · duration · key_points · verdict · confidence_score</div></div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge">300s timeout</span><span class="badge">ffmpeg hardcoded path (Windows)</span><span class="badge">Whisper base — CPU, no GPU</span><span class="badge">os.path.abspath() — WinError 2 fix</span><span class="badge">tmp_uploads/ cleaned after use</span>
+  </div>
+</div>
+
+</div>
+<script>
+function show(id,btn){
+  document.querySelectorAll('.diagram').forEach(d=>d.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('d-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

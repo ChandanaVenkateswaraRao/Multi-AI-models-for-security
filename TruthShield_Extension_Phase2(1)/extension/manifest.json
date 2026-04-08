@@ -1,0 +1,70 @@
+{
+  "manifest_version": 2,
+  "name": "TruthShield AI",
+  "version": "1.0.0",
+  "description": "Detect deepfakes, fake news, fake jobs and hate speech on any webpage.",
+
+  "icons": {
+    "48":  "icons/icon-48.png",
+    "96":  "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "48":  "icons/icon-48.png",
+      "96":  "icons/icon-96.png"
+    },
+    "default_title": "TruthShield AI"
+  },
+
+  "background": {
+    "scripts": ["background/background.js"],
+    "persistent": false
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.linkedin.com/jobs/*",
+        "*://*.naukri.com/*",
+        "*://*.indeed.com/viewjob*",
+        "*://*.indeed.com/jobs*",
+        "*://*.foundit.in/*",
+        "*://*.shine.com/*",
+        "*://*.monster.com/*"
+      ],
+      "js": ["content/job_scanner.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "storage",
+    "notifications",
+    "tabs",
+    "<all_urls>"
+  ],
+
+  "web_accessible_resources": [
+    "icons/icon-48.png",
+    "icons/icon-96.png"
+  ],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "truthshield@hackathon2025",
+      "strict_min_version": "109.0"
+    }
+  }
+}

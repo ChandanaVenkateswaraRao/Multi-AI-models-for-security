@@ -1,0 +1,11 @@
+.vs-dropzone{border-color:rgba(55,138,221,0.2);background:rgba(55,138,221,0.02)}
+.vs-dropzone:hover{border-color:rgba(55,138,221,0.4);background:rgba(55,138,221,0.04)}
+.vs-file-info{display:flex;align-items:center;gap:16px;padding:1.5rem}
+.vs-file-icon{font-size:28px;color:#378ADD}
+.vs-file-name{font-family:'Space Mono',monospace;font-size:13px;color:#fff;margin:0 0 4px;word-break:break-all}
+.vs-file-size{font-size:12px;color:rgba(255,255,255,0.3);margin:0;font-family:'Space Mono',monospace}
+.vs-submit-btn{width:100%;padding:12px;border-radius:8px;background:rgba(55,138,221,0.15);border:1px solid rgba(55,138,221,0.3);color:#85B7EB;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.vs-submit-btn:not(:disabled):hover{background:rgba(55,138,221,0.25)}
+.vs-submit-btn:disabled{opacity:.4;cursor:not-allowed}
+.vs-note{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,0.25);font-family:'DM Sans',sans-serif}
+.vs-note-icon{color:rgba(55,138,221,0.5);font-size:14px}

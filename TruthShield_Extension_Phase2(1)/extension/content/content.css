@@ -1,0 +1,263 @@
+/* TruthShield AI — content.css (Phase 1 + Phase 2) */
+
+/* ═══════════════════════════════════════════════════════
+   PHASE 1 — Overlay result panel
+   ═══════════════════════════════════════════════════════ */
+#truthshield-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 320px;
+  max-height: 540px;
+  background: #0D0D1A;
+  border: 1px solid rgba(124,106,255,0.35);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.55);
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  overflow: hidden;
+  animation: ts-slide-in 0.2s ease-out;
+}
+
+@keyframes ts-slide-in {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.ts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px 9px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  background: rgba(124,106,255,0.07);
+  flex-shrink: 0;
+}
+
+.ts-logo { display:flex; align-items:center; gap:8px; }
+.ts-shield { font-size:18px; color:#7C6AFF; }
+.ts-brand  { font-size:13px; font-weight:700; color:#fff; letter-spacing:.02em; }
+
+.ts-close {
+  background:none; border:none; color:rgba(255,255,255,0.4);
+  font-size:14px; cursor:pointer; padding:2px 6px; border-radius:4px;
+  transition:color .15s, background .15s;
+}
+.ts-close:hover { color:#fff; background:rgba(255,255,255,0.08); }
+
+.ts-body { padding:13px; overflow-y:auto; flex:1; }
+
+.ts-loading { display:flex; flex-direction:column; align-items:center; gap:12px; padding:18px 0; }
+
+.ts-spinner {
+  width:28px; height:28px;
+  border:2.5px solid rgba(124,106,255,0.2);
+  border-top-color:#7C6AFF;
+  border-radius:50%;
+  animation:ts-spin .7s linear infinite;
+}
+@keyframes ts-spin { to { transform:rotate(360deg); } }
+
+.ts-loading-text { font-size:12px; color:rgba(255,255,255,0.45); margin:0; font-family:'Courier New',monospace; }
+
+.ts-feature-label {
+  font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:rgba(255,255,255,0.28); margin:0 0 7px;
+  font-family:'Courier New',monospace;
+}
+
+.ts-verdict {
+  display:flex; align-items:center; gap:7px;
+  padding:8px 11px; border-radius:8px; margin-bottom:7px;
+}
+.ts-fake      { background:rgba(255,78,106,0.1);  border:1px solid rgba(255,78,106,0.25); }
+.ts-real      { background:rgba(61,232,160,0.08); border:1px solid rgba(61,232,160,0.2); }
+.ts-uncertain { background:rgba(255,170,95,0.08); border:1px solid rgba(255,170,95,0.2); }
+.ts-error     { background:rgba(255,78,106,0.07); border:1px solid rgba(255,78,106,0.2); }
+
+.ts-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.ts-fake .ts-dot      { background:#ff4e6a; }
+.ts-real .ts-dot      { background:#3de8a0; }
+.ts-uncertain .ts-dot { background:#ffaa5f; }
+.ts-error .ts-dot     { background:#ff4e6a; }
+
+.ts-verdict-text {
+  font-size:12px; font-weight:700; letter-spacing:.06em; flex:1;
+  font-family:'Courier New',monospace;
+}
+.ts-fake .ts-verdict-text      { color:#ff4e6a; }
+.ts-real .ts-verdict-text      { color:#3de8a0; }
+.ts-uncertain .ts-verdict-text { color:#ffaa5f; }
+.ts-error .ts-verdict-text     { color:#ff4e6a; }
+
+.ts-conf { font-size:11px; color:rgba(255,255,255,0.35); font-family:'Courier New',monospace; }
+
+.ts-bar-wrap { height:3px; background:rgba(255,255,255,0.06); border-radius:2px; overflow:hidden; margin-bottom:9px; }
+.ts-bar-fill { height:100%; border-radius:2px; transition:width .8s ease; }
+.ts-fake-bar      { background:#ff4e6a; }
+.ts-real-bar      { background:#3de8a0; }
+.ts-uncertain-bar { background:#ffaa5f; }
+
+.ts-explanation { font-size:12px; color:rgba(255,255,255,0.5); line-height:1.6; margin:0 0 9px; }
+
+.ts-flag { display:flex; align-items:flex-start; gap:6px; font-size:11px; color:rgba(255,255,255,0.4); margin-bottom:4px; line-height:1.4; }
+.ts-flag-dot { width:5px; height:5px; border-radius:50%; background:#ff4e6a; flex-shrink:0; margin-top:4px; }
+
+.ts-meta { display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,0.3); padding:5px 0; border-top:1px solid rgba(255,255,255,0.05); }
+.ts-meta-val { font-family:'Courier New',monospace; font-weight:700; color:rgba(255,255,255,0.55); }
+
+.ts-heatmap-label { font-size:10px; color:rgba(255,255,255,0.28); margin:8px 0 4px; font-family:'Courier New',monospace; }
+.ts-heatmap { width:100%; border-radius:6px; margin-bottom:9px; }
+
+.ts-tip { font-size:11px; color:rgba(255,255,255,0.28); margin:7px 0 0; font-style:italic; }
+
+.ts-open-btn {
+  display:block; text-align:center;
+  background:rgba(124,106,255,0.1); border:1px solid rgba(124,106,255,0.22);
+  border-radius:7px; padding:7px; font-size:11px; color:#9D8FFF;
+  text-decoration:none; margin-top:9px; transition:background .15s;
+  font-family:'Courier New',monospace;
+}
+.ts-open-btn:hover { background:rgba(124,106,255,0.18); color:#fff; }
+
+/* ═══════════════════════════════════════════════════════
+   PHASE 2A — Hover badge
+   ═══════════════════════════════════════════════════════ */
+.ts-hover-badge {
+  display:flex; align-items:center; gap:4px;
+  padding:4px 9px; border-radius:20px;
+  font-family:'Segoe UI',Arial,sans-serif; font-size:11px; font-weight:700;
+  letter-spacing:.04em; pointer-events:all;
+  box-shadow:0 2px 8px rgba(0,0,0,0.45);
+  transition:opacity .15s;
+}
+.ts-hover-badge:hover { opacity:.88; }
+
+.ts-hb-fake     { background:rgba(220,40,60,0.92);  color:#fff; border:1px solid #ff4e6a; }
+.ts-hb-real     { background:rgba(30,180,100,0.92);  color:#fff; border:1px solid #3de8a0; }
+.ts-hb-uncertain{ background:rgba(200,130,30,0.92);  color:#fff; border:1px solid #ffaa5f; }
+.ts-hb-unscan   { background:rgba(13,13,26,0.88);    color:#9D8FFF; border:1px solid rgba(124,106,255,0.5); cursor:pointer; }
+.ts-hb-checking { background:rgba(13,13,26,0.88);    color:#9D8FFF; border:1px solid rgba(124,106,255,0.5); }
+
+.ts-hb-icon  { font-size:12px; }
+.ts-hb-label { font-size:10px; font-weight:700; letter-spacing:.05em; }
+.ts-hb-conf  { font-size:10px; opacity:.8; }
+
+.ts-hb-spinner {
+  width:10px; height:10px;
+  border:1.5px solid rgba(124,106,255,0.3);
+  border-top-color:#7C6AFF;
+  border-radius:50%;
+  animation:ts-spin .6s linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════════
+   PHASE 2B — Article credibility ribbon
+   ═══════════════════════════════════════════════════════ */
+#ts-article-ribbon {
+  margin:0 0 14px; border-radius:8px; overflow:hidden;
+  font-family:'Segoe UI',Arial,sans-serif;
+}
+
+.ts-ribbon-inner {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:10px 14px; flex-wrap:wrap;
+}
+
+.ts-ribbon-checking { background:rgba(124,106,255,0.08); border:1px solid rgba(124,106,255,0.28); }
+.ts-ribbon-fake     { background:rgba(255,78,106,0.09);  border:1px solid rgba(255,78,106,0.3); }
+.ts-ribbon-real     { background:rgba(61,232,160,0.07);  border:1px solid rgba(61,232,160,0.28); }
+.ts-ribbon-uncertain{ background:rgba(255,170,95,0.07);  border:1px solid rgba(255,170,95,0.28); }
+
+.ts-ribbon-icon { font-size:18px; flex-shrink:0; margin-top:1px; }
+.ts-ribbon-fake .ts-ribbon-icon      { color:#cc2233; }
+.ts-ribbon-real .ts-ribbon-icon      { color:#1a8050; }
+.ts-ribbon-uncertain .ts-ribbon-icon { color:#995500; }
+.ts-ribbon-checking .ts-ribbon-icon  { color:#7C6AFF; }
+
+.ts-ribbon-content { flex:1; display:flex; flex-direction:column; gap:3px; }
+
+.ts-ribbon-verdict { font-size:13px; font-weight:700; }
+.ts-ribbon-fake .ts-ribbon-verdict      { color:#b71c1c; }
+.ts-ribbon-real .ts-ribbon-verdict      { color:#1b5e20; }
+.ts-ribbon-uncertain .ts-ribbon-verdict { color:#7a4f00; }
+
+.ts-ribbon-conf { font-size:11px; color:#555; }
+.ts-ribbon-expl { font-size:11px; color:#444; line-height:1.45; }
+.ts-ribbon-text { font-size:12px; color:#555; font-style:italic; }
+
+.ts-ribbon-spinner {
+  width:14px; height:14px; flex-shrink:0;
+  border:2px solid rgba(124,106,255,0.25); border-top-color:#7C6AFF;
+  border-radius:50%; animation:ts-spin .7s linear infinite;
+}
+
+.ts-ribbon-link {
+  font-size:11px; color:#7C6AFF; text-decoration:none;
+  white-space:nowrap; align-self:center;
+  padding:2px 9px; border:1px solid rgba(124,106,255,0.3); border-radius:20px;
+  transition:background .15s;
+}
+.ts-ribbon-link:hover { background:rgba(124,106,255,0.1); }
+
+.ts-ribbon-close {
+  background:none; border:none; font-size:13px;
+  color:rgba(0,0,0,0.3); cursor:pointer; padding:0 2px; align-self:flex-start;
+}
+.ts-ribbon-close:hover { color:rgba(0,0,0,0.65); }
+
+/* ═══════════════════════════════════════════════════════
+   PHASE 2C — Job fraud badge
+   ═══════════════════════════════════════════════════════ */
+#ts-job-badge {
+  margin:10px 0; border-radius:8px; overflow:hidden;
+  font-family:'Segoe UI',Arial,sans-serif;
+}
+
+.ts-jb-inner {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:11px 14px; flex-wrap:wrap;
+}
+
+.ts-jb-checking  { background:rgba(124,106,255,0.07); border:1px solid rgba(124,106,255,0.25); }
+.ts-jb-fake      { background:rgba(255,78,106,0.08);  border:2px solid rgba(255,78,106,0.4); }
+.ts-jb-real      { background:rgba(61,232,160,0.06);  border:2px solid rgba(61,232,160,0.35); }
+.ts-jb-uncertain { background:rgba(255,170,95,0.06);  border:1px solid rgba(255,170,95,0.3); }
+
+.ts-jb-spinner {
+  width:16px; height:16px; flex-shrink:0; margin-top:2px;
+  border:2px solid rgba(124,106,255,0.25); border-top-color:#7C6AFF;
+  border-radius:50%; animation:ts-spin .7s linear infinite;
+}
+
+.ts-jb-icon { font-size:20px; font-weight:700; flex-shrink:0; line-height:1.2; }
+.ts-jb-fake .ts-jb-icon      { color:#cc2233; }
+.ts-jb-real .ts-jb-icon      { color:#1a8050; }
+.ts-jb-uncertain .ts-jb-icon { color:#aa6600; }
+
+.ts-jb-content { flex:1; display:flex; flex-direction:column; gap:3px; }
+
+.ts-jb-label { font-size:13px; font-weight:700; }
+.ts-jb-fake .ts-jb-label      { color:#b71c1c; }
+.ts-jb-real .ts-jb-label      { color:#1b5e20; }
+.ts-jb-uncertain .ts-jb-label { color:#7a4f00; }
+.ts-jb-checking .ts-jb-text   { font-size:12px; color:#555; font-style:italic; }
+
+.ts-jb-meta { font-size:11px; color:#555; }
+.ts-jb-expl { font-size:11px; color:#444; line-height:1.4; margin-top:2px; }
+
+.ts-jb-link {
+  font-size:11px; color:#7C6AFF; text-decoration:none; white-space:nowrap;
+  align-self:center; padding:3px 10px;
+  border:1px solid rgba(124,106,255,0.3); border-radius:20px;
+  transition:background .15s;
+}
+.ts-jb-link:hover { background:rgba(124,106,255,0.1); }
+
+.ts-jb-close {
+  background:none; border:none; font-size:13px;
+  color:rgba(0,0,0,0.3); cursor:pointer; padding:0 2px; align-self:flex-start;
+}
+.ts-jb-close:hover { color:rgba(0,0,0,0.6); }

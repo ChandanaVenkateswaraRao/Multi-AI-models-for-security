@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+.ta-page{min-height:calc(100vh - 58px);background:#07070e;position:relative;font-family:'DM Sans',sans-serif}
+.ta-bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(124,106,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(124,106,255,0.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.ta-content{max-width:1100px;margin:0 auto;padding:2.5rem 2rem 4rem;position:relative}
+
+.ta-header{text-align:center;margin-bottom:2.5rem}
+.ta-icon-wrap{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:22px}
+.ta-title{font-family:'Space Mono',monospace;font-size:clamp(20px,3vw,30px);font-weight:700;color:#fff;margin:0 0 8px;letter-spacing:-.02em}
+.ta-subtitle{font-size:14px;color:rgba(255,255,255,0.35);margin:0}
+
+.ta-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:720px){.ta-layout{grid-template-columns:1fr}}
+
+.ta-input-col{display:flex;flex-direction:column;gap:12px}
+
+.ta-input-wrap{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.ta-input-wrap:focus-within{border-color:rgba(124,106,255,0.4)}
+
+.ta-textarea{width:100%;background:transparent;border:none;outline:none;padding:16px;font-family:'DM Sans',sans-serif;font-size:14px;color:rgba(255,255,255,0.75);line-height:1.7;resize:none;min-height:220px}
+.ta-textarea::placeholder{color:rgba(255,255,255,0.2)}
+
+.ta-input-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-top:1px solid rgba(255,255,255,0.06)}
+.ta-char-count{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.2)}
+.ta-btns{display:flex;gap:8px;align-items:center}
+
+.ta-btn-clear{background:none;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:rgba(255,255,255,0.35);font-size:12px;padding:6px 12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.ta-btn-clear:hover{color:#fff;border-color:rgba(255,255,255,0.3)}
+
+.ta-btn-submit{background:var(--bc,#7c6aff);border:none;border-radius:6px;color:#fff;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;padding:7px 18px;cursor:pointer;transition:opacity .15s,transform .1s;display:flex;align-items:center;gap:6px}
+.ta-btn-submit:disabled{opacity:.4;cursor:not-allowed}
+.ta-btn-submit:not(:disabled):hover{opacity:.85;transform:translateY(-1px)}
+.ta-arrow{transition:transform .15s}
+.ta-btn-submit:not(:disabled):hover .ta-arrow{transform:translateX(3px)}
+
+.ta-spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,0.25);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.ta-error{display:flex;align-items:center;gap:8px;background:rgba(255,95,126,0.07);border:1px solid rgba(255,95,126,0.2);border-radius:8px;padding:10px 14px;font-size:13px;color:#ff8fa3}
+.ta-error-dot{width:6px;height:6px;border-radius:50%;background:#ff5f7e;flex-shrink:0}
+
+.ta-examples{display:flex;flex-direction:column;gap:6px}
+.ta-examples-label{font-size:11px;color:rgba(255,255,255,0.25);font-family:'Space Mono',monospace;letter-spacing:.05em;margin:0 0 4px;text-transform:uppercase}
+.ta-example-btn{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:8px 12px;font-size:12px;color:rgba(255,255,255,0.35);cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;transition:all .15s;line-height:1.4}
+.ta-example-btn:hover{background:rgba(124,106,255,0.06);border-color:rgba(124,106,255,0.2);color:rgba(255,255,255,0.6)}
+
+.ta-result-col{}
+.ta-placeholder{background:rgba(255,255,255,0.015);border:1px dashed rgba(255,255,255,0.07);border-radius:14px;padding:3rem;text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.ta-ph-icon{font-size:32px;opacity:.3}
+.ta-ph-text{font-family:'Space Mono',monospace;font-size:12px;color:rgba(255,255,255,0.15);margin:0}

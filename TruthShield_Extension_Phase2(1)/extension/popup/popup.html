@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthShield AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <span class="shield">◈</span>
+      <div>
+        <p class="brand">TruthShield AI</p>
+        <p class="tagline">Content verification</p>
+      </div>
+    </div>
+    <button class="settings-btn" id="settings-btn" title="Settings">⚙</button>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" data-tab="analyze">Analyze</button>
+    <button class="tab" data-tab="history">History</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </div>
+
+  <!-- ── TAB: Analyze ── -->
+  <div class="tab-content active" id="tab-analyze">
+
+    <!-- Scan page button -->
+    <button class="scan-page-btn" id="scan-page-btn">
+      <span class="scan-icon">⬡</span>
+      Scan all images on this page
+      <span class="scan-badge" id="scan-badge" style="display:none">0</span>
+    </button>
+
+    <!-- Feature selector -->
+    <div class="feature-row">
+      <button class="feat-btn active" data-type="fake_news">
+        <span class="feat-icon">📰</span>
+        <span>Fake news</span>
+      </button>
+      <button class="feat-btn" data-type="hate_speech">
+        <span class="feat-icon">🛡</span>
+        <span>Hate speech</span>
+      </button>
+      <button class="feat-btn" data-type="fake_job">
+        <span class="feat-icon">💼</span>
+        <span>Fake job</span>
+      </button>
+    </div>
+
+    <p class="hint" id="analyze-hint">Paste news article, claim, or headline to verify</p>
+
+    <div class="textarea-wrap">
+      <textarea id="input-text" placeholder="Paste text here..." rows="5"></textarea>
+      <div class="char-count" id="char-count">0 chars</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="clear-btn" id="clear-btn">Clear</button>
+      <button class="submit-btn" id="submit-btn">
+        <span id="btn-text">Analyze →</span>
+        <span class="spinner" id="spinner" style="display:none"></span>
+      </button>
+    </div>
+
+    <!-- Result area -->
+    <div id="result-area" style="display:none">
+      <div class="divider"></div>
+      <div id="result-content"></div>
+    </div>
+
+  </div>
+
+  <!-- ── TAB: History ── -->
+  <div class="tab-content" id="tab-history">
+    <div class="history-header">
+      <p class="section-title">Recent scans</p>
+      <button class="clear-hist-btn" id="clear-hist-btn">Clear all</button>
+    </div>
+    <div id="history-list">
+      <p class="empty-msg">No scans yet. Right-click images or text to scan.</p>
+    </div>
+  </div>
+
+  <!-- ── TAB: Settings ── -->
+  <div class="tab-content" id="tab-settings">
+    <div class="setting-group">
+      <label class="setting-label">Backend URL</label>
+      <input type="text" id="api-url" class="setting-input" placeholder="http://localhost:5000/api">
+      <p class="setting-hint">Your TruthShield server address</p>
+    </div>
+    <div class="setting-group">
+      <label class="setting-label">JWT Token <span class="optional">(optional)</span></label>
+      <input type="password" id="jwt-token" class="setting-input" placeholder="eyJhbGci...">
+      <p class="setting-hint">Login to your account to get a token</p>
+    </div>
+    <button class="save-btn" id="save-btn">Save settings</button>
+    <div id="save-status" style="display:none" class="save-status">Settings saved!</div>
+
+    <div class="divider"></div>
+    <div class="info-box">
+      <p class="info-title">How to use</p>
+      <p class="info-item">◈ Right-click any image → "Check for deepfake"</p>
+      <p class="info-item">◈ Select text → right-click → verify claim or hate speech</p>
+      <p class="info-item">◈ Use the Analyze tab to paste text directly</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

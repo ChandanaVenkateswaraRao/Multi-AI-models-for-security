@@ -1,0 +1,375 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.mip-page {
+  min-height: calc(100vh - 58px);
+  background: #07070e;
+  font-family: 'DM Sans', sans-serif;
+  position: relative;
+}
+
+.mip-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(124,106,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,106,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.mip-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+  position: relative;
+}
+
+/* ── Header ─────────────────────────────────────── */
+.mip-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.mip-icon-wrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 22px;
+}
+
+.mip-title {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(20px, 3.5vw, 30px);
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+
+.mip-subtitle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.35);
+  margin: 0;
+}
+
+/* ── Tabs ─────────────────────────────────────────── */
+.mip-tabs {
+  display: flex;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 3px;
+  margin: 0 auto 1.5rem;
+  max-width: 320px;
+}
+
+.mip-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 7px;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mip-tab:hover { color: rgba(255,255,255,0.7); }
+.mip-tab.active { background: rgba(255,255,255,0.08); color: #fff; }
+.mip-tab-icon { font-size: 14px; }
+
+/* ── Two-column layout ────────────────────────────── */
+.mip-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .mip-layout { grid-template-columns: 1fr; }
+}
+
+.mip-input-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Textarea ─────────────────────────────────────── */
+.mip-textarea-wrap {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.mip-textarea-wrap:focus-within {
+  border-color: rgba(124,106,255,0.4);
+}
+
+.mip-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+  resize: none;
+}
+
+.mip-textarea::placeholder { color: rgba(255,255,255,0.2); }
+
+.mip-textarea-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.mip-char {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+}
+
+.mip-clear {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: color 0.15s;
+  padding: 2px 6px;
+}
+
+.mip-clear:hover { color: rgba(255,255,255,0.7); }
+
+/* ── Drop zone ────────────────────────────────────── */
+.mip-dropzone {
+  border: 1.5px dashed rgba(255,255,255,0.1);
+  border-radius: 12px;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: rgba(255,255,255,0.02);
+  overflow: hidden;
+}
+
+.mip-dropzone:hover,
+.mip-dropzone.has-file {
+  border-color: rgba(124,106,255,0.35);
+  background: rgba(124,106,255,0.03);
+}
+
+.mip-idle { text-align: center; padding: 2rem; }
+
+.mip-up-arrow {
+  font-size: 28px;
+  color: rgba(124,106,255,0.5);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.mip-up-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px;
+}
+
+.mip-up-hint {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  margin: 0;
+  font-family: 'Space Mono', monospace;
+}
+
+/* File name display (video) */
+.mip-file-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1.5rem;
+}
+
+.mip-file-icon { font-size: 28px; color: rgba(124,106,255,0.5); }
+
+.mip-file-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #fff;
+  margin: 0 0 4px;
+  word-break: break-all;
+}
+
+.mip-file-size {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  margin: 0;
+  font-family: 'Space Mono', monospace;
+}
+
+/* Image preview */
+.mip-preview-img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* Info box (whisper note etc) */
+.mip-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(61,232,160,0.05);
+  border: 1px solid rgba(61,232,160,0.15);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: rgba(61,232,160,0.7);
+  font-family: 'Space Mono', monospace;
+  line-height: 1.6;
+}
+
+.mip-info-icon { flex-shrink: 0; font-size: 13px; }
+
+/* ── Error ────────────────────────────────────────── */
+.mip-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,78,106,0.07);
+  border: 1px solid rgba(255,78,106,0.2);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 13px;
+  color: #ff8fa3;
+}
+
+.mip-error span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5f7e;
+  flex-shrink: 0;
+}
+
+/* ── Submit button ────────────────────────────────── */
+.mip-submit {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bc, #7c6aff);
+  border: none;
+  color: #fff;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.mip-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+.mip-submit:not(:disabled):hover { opacity: 0.85; transform: translateY(-1px); }
+
+.mip-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: mip-spin 0.6s linear infinite;
+}
+
+@keyframes mip-spin { to { transform: rotate(360deg); } }
+
+/* ── Examples ─────────────────────────────────────── */
+.mip-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mip-examples-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  margin: 0 0 2px;
+  font-family: 'Space Mono', monospace;
+}
+
+.mip-example-btn {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  cursor: pointer;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.5;
+  transition: all 0.15s;
+}
+
+.mip-example-btn:hover {
+  background: rgba(124,106,255,0.06);
+  border-color: rgba(124,106,255,0.2);
+  color: rgba(255,255,255,0.6);
+}
+
+/* ── Result column ────────────────────────────────── */
+.mip-result-col {}
+
+.mip-placeholder {
+  background: rgba(255,255,255,0.015);
+  border: 1px dashed rgba(255,255,255,0.07);
+  border-radius: 14px;
+  padding: 3rem;
+  text-align: center;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mip-placeholder p {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: rgba(255,255,255,0.15);
+  margin: 0;
+}
